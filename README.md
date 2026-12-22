@@ -2,6 +2,8 @@
 
 28 short lectures that train problem-solving patterns in Python: two pointers, sliding window, sets and dictionaries, stacks and queues, searching and sorting, recursion, trees and graphs.
 
+The question hub adds 24 real problems in maths, finance and environmental engineering.
+
 Each lecture has a Learn, a Plan and a Code part. "Watch it run" goes through your code line by line and draws the lists, stacks and trees.
 
 ## Use it
@@ -20,6 +22,7 @@ Open `index.html` in a browser. There is nothing to install.
 |---|---|
 | `index.html` | Page and styles |
 | `course.js` | All lecture texts, exercises and checks |
+| `hub.js` | The 24 questions of the question hub |
 | `python.js` | A small Python interpreter for practice programs |
 | `app.js` | Editor, calendar, map and the step-by-step viewer |
 | `vendor/` | CodeMirror and fonts, see `vendor/LICENSES.txt` |

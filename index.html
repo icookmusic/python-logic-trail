@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Python logic trail</title>
-<meta name="claude:search" content="A Python course that trains logic and problem-solving patterns in 28 short lectures, shown as a trail up a mountain. A study calendar says what to do each day. Each lecture has runnable examples, a quick question, a planning step in your own words and a split-screen editor whose steps tick as you type. A step-by-step viewer draws lists, pointers, stacks and trees while the code runs. Similar to an online coding course, algorithm visualizer or browser Python IDE. Teal, peach and yellow.">
+<meta name="claude:search" content="A Python course that trains logic and problem-solving patterns in 28 short lectures, shown as a trail up a mountain, plus a question hub with 24 real problems in maths, finance and environmental engineering. A study calendar says what to do each day. Each lecture has runnable examples, a quick question, a planning step in your own words and a split-screen editor whose steps tick as you type. A step-by-step viewer draws lists, pointers, stacks and trees while the code runs. Similar to an online coding course, algorithm visualizer or browser Python IDE. Teal, peach and yellow.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="vendor/codemirror.css">
@@ -27,11 +27,11 @@ header{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items
 header h1{font-size:21px;display:flex;gap:10px;align-items:center;margin-right:auto}header svg{width:34px;height:30px}
 header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;border:0;padding:0 10px;font-size:16px;max-width:min(290px,52vw)}
 #bar{position:absolute;inset:auto 0 0 0;height:4px;background:#ffffff26}#bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .6s}
-#count{font-size:14.5px;color:#cfe4e2}
+#count{font-size:14.5px;color:#cfe4e2}#views{display:flex;gap:4px;background:#ffffff1f;border-radius:14px;padding:3px}#views button{border:0;min-height:42px}#views [aria-pressed=true]{background:#fff;color:#0c3238}
 </style>
 <header>
   <h1><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M1 28 13 7l7 11 4-6 9 16z" fill="#ff8f6b"/><path d="M13 7l-4.5 8 3 2.2 2.4-2 2.6 1.8z" fill="#fff"/><path d="M13 7V1l6 2.4L13 5.500" fill="#ffd23f" stroke="#ffd23f"/></svg>Python logic trail</h1>
-  <span id="count" role="status"></span><button id="planb">Map and calendar</button>
+  <span id="count" role="status"></span><div id="views"><button id="planb">Trail map</button><button id="hubb">Question hub</button></div>
   <nav aria-label="Lectures"><button id="prev" aria-label="Previous lecture">Back</button><select id="pick" aria-label="Choose a lecture"></select><button id="next" aria-label="Next lecture">Next</button></nav>
   <div id="bar"><i></i></div>
 </header>
@@ -83,6 +83,18 @@ header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;bord
   <div id="camps"><div class="wide"><h3>Seven camps on the way up</h3><ol></ol></div></div>
 </section>
 <style>
+#hub{overflow-y:auto}#hubtop{background:light-dark(#ffb08f,#16294a);color:light-dark(#0c3238,#fff)}#hubtop .wide{padding-bottom:30px}#hubtop h2{font-size:clamp(34px,4.4vw,54px)}#hubtop .wide>p{font-size:17.5px;max-width:640px;margin:8px 0 22px}
+#fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#fields button{border:0;border-radius:20px;padding:0;overflow:hidden;text-align:left;background:var(--paper);color:var(--ink);display:grid;grid-template-rows:auto 1fr;box-shadow:0 5px 0 #0000001f}#fields svg{display:block;width:100%;height:auto}#fields span{display:block;padding:14px 16px 16px;font-weight:500;line-height:1.4}#fields b{font:600 21px/1.15 Fredoka,sans-serif;display:block;margin-bottom:4px}#fields i{font-style:normal;font-weight:700;font-size:14.5px;display:block;margin-top:8px}#fields [aria-pressed=true]{outline:4px solid var(--sun)}
+#filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-bottom:20px}#filters label{display:grid;gap:4px;font-weight:700;font-size:14.5px}#filters select,#filters input{min-height:44px;font:16px "Nunito Sans",sans-serif;border:2px solid var(--rule);border-radius:12px;padding:0 10px;background:var(--paper);color:var(--ink)}#filters p{margin-left:auto;align-self:center}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}#cards button{border:0;border-radius:18px;text-align:left;padding:16px 18px;background:var(--tint);display:grid;gap:6px;align-content:start;border-top:7px solid var(--c);font-weight:500;line-height:1.4}#cards button:hover{background:light-dark(#ffdccb,#184a51)}#cards b{font:600 20px/1.18 Fredoka,sans-serif}#cards .top{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;gap:8px}#cards .peaks{display:flex;gap:2px;align-items:center}#cards .peaks svg{width:20px;height:15px;fill:light-dark(#0c323833,#ffffff33)}#cards .peaks .on{fill:var(--ink)}#cards .st{font-weight:700;color:var(--good);font-size:14.5px}#cards .pt{font-size:14.5px;color:var(--soft)}
+.rule{background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}#hintlist{display:grid;gap:12px}#hintlist p{margin-bottom:6px}
+@media(max-width:640px){#fields{grid-template-columns:minmax(0,1fr)}#fields button{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto;align-items:stretch}#fields svg{height:100%}#views{width:100%}#views button{flex:1}#filters label{flex:1 1 130px}#filters p{margin:0;width:100%}}
+</style>
+<section id="hub" hidden aria-label="Question hub">
+  <div id="hubtop"><div class="wide"><h2>Question hub</h2><p>Real problems to practise the patterns from the trail. Read the story, find the pattern, then write the code. Most numbers are made up. Where a real limit or table is used, the question says so.</p><div id="fields"></div></div></div>
+  <div class="wide"><div id="filters"><label>Level<select id="flv"><option value="">All levels</option><option value="1">1, warm up</option><option value="2">2, medium</option><option value="3">3, hard</option></select></label><label>Status<select id="fst"><option value="">All</option><option value="new">Not solved yet</option><option value="done">Solved</option></select></label><label>Search<input id="fse" type="search" placeholder="loan, river, 复利…"></label><p id="fno" role="status"></p></div><div id="cards"></div></div>
+</section>
+<style>
 #desk{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);min-height:0}
 #guide{background:var(--tint);overflow-y:auto;padding:22px clamp(16px,2.4vw,34px) 36px}#guide>*{max-width:640px;margin-inline:auto}
 #name{font-size:clamp(30px,3.5vw,42px)}#stage{font-weight:700;font-size:14.500px;display:flex;gap:8px;align-items:center;margin-bottom:4px}#stage i{width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -120,7 +132,7 @@ div.CodeMirror span.CodeMirror-matchingbracket{color:#ffd23f}.badline{background
   <p id="stage"></p><h2 id="name"></h2>
   <div id="tabs"><button data-t="learn">Learn</button><button data-t="think">Plan</button><button data-t="prac">Code</button></div>
   <div id="learn" class="pane"></div><div id="think" class="pane"></div>
-  <div id="prac" class="pane"><p id="task"></p><ol id="steps" aria-label="Steps"></ol><div id="help" class="row"><button id="hint">Hint for this step</button><button id="sol">Show solution</button></div><div id="tip" class="eg" hidden><pre tabindex="0"></pre></div><p id="ticknote" class="small">Steps tick when you follow the suggested way. Another way is just as good if Check answer passes.</p><div id="after" class="pane"></div></div>
+  <div id="prac" class="pane"><p id="task"></p><ol id="steps" aria-label="Steps"></ol><div id="help" class="row"><button id="hint">Hint for this step</button><button id="sol">Show solution</button></div><div id="hintlist"></div><div id="tip" class="eg" hidden><pre tabindex="0"></pre></div><p id="ticknote" class="small">Steps tick when you follow the suggested way. Another way is just as good if Check answer passes.</p><div id="after" class="pane"></div></div>
 </section>
 <section id="work" aria-label="Your code">
   <div id="tools"><button id="run" title="Ctrl or Cmd + Enter">Run</button><button id="watch">Watch it run</button><button id="check">Check answer</button><button id="reset">Start again</button></div>
@@ -132,6 +144,7 @@ div.CodeMirror span.CodeMirror-matchingbracket{color:#ffd23f}.badline{background
 <script src="vendor/codemirror.js"></script>
 <script src="python.js"></script>
 <script src="course.js"></script>
+<script src="hub.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
