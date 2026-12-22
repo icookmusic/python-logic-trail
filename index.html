@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python logic trail</title>
+<meta name="claude:search" content="A Python course that trains logic and problem-solving patterns in 28 short lectures, shown as a trail up a mountain. A study calendar says what to do each day. Each lecture has runnable examples, a quick question, a planning step in your own words and a split-screen editor whose steps tick as you type. A step-by-step viewer draws lists, pointers, stacks and trees while the code runs. Similar to an online coding course, algorithm visualizer or browser Python IDE. Teal, peach and yellow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="vendor/codemirror.css">
+<style>
+:root{color-scheme:light dark;--deep:#0b3f46;--dark:#082f35;--sun:#ffd23f;--coral:#ff6b4a;--paper:light-dark(#fff,#0c2c31);--tint:light-dark(#ffe8dc,#123c42);--ink:light-dark(#0c3238,#f3f7f2);--soft:light-dark(#4c676b,#a9c3c3);--rule:light-dark(#f0cdbc,#24535a);--hot:light-dark(#b93a1c,#ff9d82);--good:light-dark(#0a6f66,#6fe0cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.06;margin:0}p{margin:0}
+pre,code,.CodeMirror{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}pre{margin:0;overflow-x:auto}pre,code,output,.CodeMirror,.cell span,.val,.chain span,.var>b{font-variant-ligatures:none!important}
+button,select{font:700 15.5px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:44px;color:inherit;cursor:pointer;border-radius:12px}
+button{border:2px solid currentColor;background:none;padding:0 16px;transition:transform .12s}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default}
+.big{background:var(--sun);color:#0c3238;border-color:var(--sun);box-shadow:0 4px 0 #c99a10;min-height:50px;padding:0 24px;font-size:17.5px}.big:active{box-shadow:0 2px 0 #c99a10}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}[tabindex="-1"]:focus{outline:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px;position:relative}
+header h1{font-size:21px;display:flex;gap:10px;align-items:center;margin-right:auto}header svg{width:34px;height:30px}
+header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;border:0;padding:0 10px;font-size:16px;max-width:min(290px,52vw)}
+#bar{position:absolute;inset:auto 0 0 0;height:4px;background:#ffffff26}#bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .6s}
+#count{font-size:14.5px;color:#cfe4e2}
+</style>
+<header>
+  <h1><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M1 28 13 7l7 11 4-6 9 16z" fill="#ff8f6b"/><path d="M13 7l-4.5 8 3 2.2 2.4-2 2.6 1.8z" fill="#fff"/><path d="M13 7V1l6 2.4L13 5.500" fill="#ffd23f" stroke="#ffd23f"/></svg>Python logic trail</h1>
+  <span id="count" role="status"></span><button id="planb">Map and calendar</button>
+  <nav aria-label="Lectures"><button id="prev" aria-label="Previous lecture">Back</button><select id="pick" aria-label="Choose a lecture"></select><button id="next" aria-label="Next lecture">Next</button></nav>
+  <div id="bar"><i></i></div>
+</header>
+<style>
+#plan{overflow-y:auto}.wide{max-width:1240px;margin:auto;padding:36px clamp(16px,4vw,48px)}
+#hero{position:relative;background:light-dark(#ffb08f,#16294a);overflow:hidden}
+#hero svg{display:block;width:100%;height:auto}
+#say{position:absolute;left:clamp(16px,4vw,56px);top:clamp(18px,3.4vw,48px);width:min(42%,520px);color:light-dark(#0c3238,#fff)}
+#say h2{font-size:clamp(34px,4.4vw,56px);margin:4px 0 10px}#say p{font-size:17px}#say .big{margin-top:18px}
+.s1{stop-color:light-dark(#ffb08f,#16294a)}.s2{stop-color:light-dark(#ffe2b8,#51507c)}
+.sunc{fill:light-dark(#fff3c4,#f6efd2)}.far{fill:light-dark(#f7a48d,#3a4673)}.mid{fill:light-dark(#d9728a,#2e5670)}.peak{fill:light-dark(#1f7a80,#1c5a66)}.shade{fill:light-dark(#165f68,#15464f)}.snow{fill:#fffaf0}.hill{fill:light-dark(#0f555c,#0e3b43)}.hill2{fill:light-dark(#0b3f46,#082f35)}.tree{fill:light-dark(#0b4a50,#0a3138)}
+.path{fill:none;stroke:#ffe6bd;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 11}.walked{fill:none;stroke:var(--sun);stroke-width:6;stroke-linecap:round}
+#stops g{cursor:pointer}#stops circle{fill:#fff7ea;stroke:#0b3f46;stroke-width:2.500}#stops .ok circle{fill:var(--sun)}#stops .now circle{fill:var(--coral);stroke:#fff}#stops text{font:700 10.500px "Nunito Sans",sans-serif;fill:#0c3238;text-anchor:middle;pointer-events:none}#stops .now text{fill:#0c3238}#stops g:hover circle{stroke:var(--coral);stroke-width:4}
+.cloud{fill:light-dark(#fff6ea,#5d6796);animation:drift 26s ease-in-out infinite alternate}.c2{animation-duration:38s}@keyframes drift{to{transform:translateX(46px)}}
+#hiker .in{animation:bob 1.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+#plan h3{font-size:32px;margin-bottom:16px}
+#set{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:18px}#days{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}#days legend{float:left;padding:10px 8px 0 0}
+#days label{display:grid;place-items:center;min-width:52px;height:44px;border:2px solid var(--rule);border-radius:12px;position:relative;font-weight:700}#days input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}#days label:has(:checked){background:var(--sun);border-color:var(--sun);color:#0c3238}#days label:has(:focus-visible){outline:3px solid var(--coral)}
+#from{min-height:44px;font:16px "Nunito Sans",sans-serif;border:2px solid var(--rule);border-radius:12px;padding:0 10px;margin-left:8px;background:var(--paper);color:var(--ink)}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#cal>div{background:var(--tint);border-radius:12px;min-height:88px;padding:7px}#cal>.wd{background:none;min-height:0;font-weight:700;padding-block:0}#cal>.none{background:light-dark(#fff6f1,#0f3439)}
+#cal .d{font-size:13.500px;color:var(--soft)}#cal .is{box-shadow:inset 0 0 0 3px var(--coral)}#cal .is .d{color:var(--hot);font-weight:700}
+#cal button{display:block;width:100%;text-align:left;border:0;border-bottom:4px solid var(--c);padding:6px 7px;margin-top:4px;min-height:44px;font-size:13.500px;line-height:1.25;border-radius:9px;background:var(--paper);overflow-wrap:break-word}#cal button.ok{background:var(--deep);color:#fff}#cal .m{display:none}
+#camps{background:var(--deep);color:#fff}#camps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px 32px}#camps li{border-top:6px solid var(--c);padding-top:12px}#camps b{font:600 21px/1.2 Fredoka,sans-serif;display:block}#camps small{font-size:14.500px;color:var(--sun);font-weight:700}
+@media(max-width:900px){#say{left:0;top:0;width:auto;padding:22px 16px 14px}#say{position:relative;z-index:1}}
+@media(max-width:640px){#cal{display:block}#cal>.wd,#cal>.none{display:none}#cal>div{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:0;align-items:center;margin-bottom:6px}#cal button{grid-column:2;font-size:15px}#cal .m{display:inline}#stops text{display:none}}
+</style>
+<section id="plan" hidden aria-label="Map and calendar">
+  <div id="hero">
+    <div id="say"><p id="when"></p><h2 id="tname"></h2><p id="tinfo"></p><button id="go1" class="big">Start</button></div>
+    <svg viewBox="0 0 1200 500" role="img" aria-label="A mountain trail with one stop for each lecture">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>
+      <rect width="1200" height="500" fill="url(#sky)"/><circle class="sunc" cx="610" cy="150" r="58"/>
+      <g class="cloud"><ellipse cx="560" cy="196" rx="62" ry="15"/><ellipse cx="596" cy="184" rx="36" ry="17"/></g><g class="cloud c2"><ellipse cx="1080" cy="84" rx="66" ry="14"/><ellipse cx="1050" cy="72" rx="34" ry="17"/></g>
+      <path class="far" d="M0 350 90 292l70 34 118-74 96 60 90-38 120 66 96-92 120 88 100-56 200 90v170H0z"/>
+      <path class="mid" d="M0 408c70-40 130-22 190-52s120-6 180 16 130-46 210-24 90 60 170 40v112H0zM1010 380l84-88 106 66v142H990z"/>
+      <path class="peak" d="M600 460 742 296l46 18 112-196 28-40 34 52 58 92 44 40 122 158v80H580z"/>
+      <path class="shade" d="M928 78l34 52 58 92 44 40 122 158v80H990l-30-96 24-72-44-66 14-60z"/>
+      <path class="snow" d="M928 78l-40 62 22 12 14-12 18 22 18-14 18 10-16-28z"/>
+      <path class="hill" d="M0 440c120-46 240-18 360-34s210 26 330 14 240-6 510 30v50H0z"/><path class="hill2" d="M0 480c200-30 420-22 640-14s380-20 560-2v36H0z"/>
+      <g class="tree"><path d="M70 436l17-46 17 46zM96 440l13-36 13 36zM470 420l15-42 15 42zM494 424l11-30 11 30zM1112 452l19-54 19 54zM1144 456l14-40 14 40zM700 452l13-36 13 36z"/></g>
+      <path class="path" id="trail" d="M34 462C130 424 210 452 300 432S440 400 530 436 690 474 770 430 700 362 780 340s180 38 214-6-116-46-122-92 116 8 116-34-72-18-62-60-4-44 2-62"/>
+      <path class="walked" id="walked"/>
+      <g id="stops"></g>
+      <path d="M928 78V36" stroke="#fff7ea" stroke-width="4" stroke-linecap="round"/><path d="M930 37l34 11-34 12z" fill="#ff6b4a"/>
+      <g id="hiker" aria-hidden="true"><g class="in"><path d="M-3-14l-5 13M3-14l5 13" stroke="#0b2d33" stroke-width="4.500" stroke-linecap="round"/><rect x="-14" y="-33" width="10" height="17" rx="4" fill="#ffd23f"/><rect x="-7" y="-35" width="14" height="23" rx="6" fill="#ff6b4a"/><circle cy="-42" r="7.500" fill="#f6c9a4"/><path d="M-10-44h20c-1-9-19-9-20 0z" fill="#0b3f46"/><path d="M6-28l8 8M14-24v24" stroke="#0b2d33" stroke-width="2.500" stroke-linecap="round"/></g></g>
+    </svg>
+  </div>
+  <div class="wide"><h3>Your calendar</h3><div id="set"><fieldset id="days"><legend>Study days</legend></fieldset><label>Start on<input type="date" id="from"></label></div><div id="cal"></div><p id="ends" style="margin-top:14px"></p></div>
+  <div id="camps"><div class="wide"><h3>Seven camps on the way up</h3><ol></ol></div></div>
+</section>
+<style>
+#desk{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);min-height:0}
+#guide{background:var(--tint);overflow-y:auto;padding:22px clamp(16px,2.4vw,34px) 36px}#guide>*{max-width:640px;margin-inline:auto}
+#name{font-size:clamp(30px,3.5vw,42px)}#stage{font-weight:700;font-size:14.500px;display:flex;gap:8px;align-items:center;margin-bottom:4px}#stage i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:light-dark(#ffffffa6,#0b2d33);padding:5px;border-radius:16px;margin-block:18px}#tabs button{border:0;padding:0 6px}#tabs [aria-pressed=true]{background:var(--deep);color:#fff}
+.pane{display:grid;gap:18px;grid-auto-rows:max-content}.pane code{background:light-dark(#ffffffb3,#0b2d33);font-size:.88em;padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.eg{border-radius:14px;overflow:hidden;background:#082f35;color:#eaf6f3}.eg pre{padding:14px 16px;font-size:13.500px;line-height:1.6}.eg button{width:100%;text-align:left;border:0;border-radius:0;background:#12525a}.eg output{display:block;white-space:pre-wrap;padding:12px 16px;font:14px/1.55 "JetBrains Mono",monospace;color:#ffd23f}
+#words{display:flex;flex-wrap:wrap;gap:8px;margin:0}#words div{display:flex;gap:7px;background:var(--paper);border-radius:99px;padding:4px 14px}#words dt{font-weight:700}#words dd{margin:0}
+.card{background:var(--paper);border-radius:16px;padding:18px;display:grid;gap:10px}.card pre{background:light-dark(#fff3ec,#0a262b);border-radius:10px;padding:12px;font-size:13.500px;line-height:1.55}.card button{text-align:left}.right{background:var(--good);border-color:var(--good);color:var(--paper)}.wrong{color:var(--hot)}
+.cue{background:var(--sun);color:#0c3238;border-radius:16px;padding:14px 18px;font-weight:600}.cue b{display:block;font:600 18px Fredoka,sans-serif}
+#task{font-size:18.500px;font-weight:700;line-height:1.42}
+textarea.own{width:100%;min-height:130px;border:2px solid var(--rule);border-radius:14px;padding:12px 14px;font:16.500px/1.55 "Nunito Sans",sans-serif;background:var(--paper);color:var(--ink);resize:vertical}
+#ideal{margin:0;padding:0;list-style:none;display:grid;gap:4px}#ideal li{white-space:pre-wrap}
+#steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}#steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;padding:10px 12px;border-radius:14px}#steps li.now{background:var(--paper);box-shadow:0 3px 0 var(--rule)}
+#steps svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2}#steps .now circle{stroke:var(--coral);stroke-width:4}#steps .ok circle{fill:var(--sun);stroke:var(--sun)}#steps .ok path{stroke:#0c3238;stroke-width:3;stroke-dasharray:18;animation:tick .35s}@keyframes tick{from{stroke-dashoffset:18}}#steps li:not(.ok) path{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}.small{font-size:14.500px}
+#work{display:grid;grid-template-rows:auto minmax(170px,1fr) auto minmax(170px,44%);min-height:0;background:#082f35;color:#eaf6f3}
+#tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 12px;align-items:center;background:#0b3f46}#check{background:var(--coral);border-color:var(--coral);color:#0b262b}#run{background:var(--sun);border-color:var(--sun);color:#0c3238}#reset{border-color:transparent;margin-left:auto}
+#ed{overflow:hidden;min-height:0}#code{width:100%;height:100%;border:0;background:#082f35;color:#eaf6f3;padding:14px;font:15px/1.6 monospace}
+.CodeMirror{height:100%;font-size:14.500px;line-height:1.62;background:#082f35;color:#eaf6f3}.CodeMirror-gutters{background:#082f35;border:0}.CodeMirror-linenumber{color:#7fa5a6}.CodeMirror-cursor{border-left:2.500px solid var(--sun)}.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:#1d6069!important}.CodeMirror-activeline-background{background:#0d3c43}
+.cm-s-default .cm-keyword{color:#ff9d82}.cm-s-default .cm-def{color:#ffd23f}.cm-s-default .cm-builtin{color:#8fd8f0}.cm-s-default .cm-string{color:#a9e59b}.cm-s-default .cm-number,.cm-s-default .cm-atom{color:#f7b0d0}.cm-s-default .cm-comment{color:#8fb0b0}.cm-s-default .cm-variable,.cm-s-default .cm-operator,.cm-s-default .cm-property,.cm-s-default .cm-variable-2{color:#eaf6f3}.cm-s-default .cm-error{color:#ffb3a0}
+div.CodeMirror span.CodeMirror-matchingbracket{color:#ffd23f}.badline{background:#6b2b24}.watchline{background:#7a6413}
+#live{padding:8px 14px;font-size:14.500px;background:#0b3f46;min-height:40px}#live.bad{color:#ffb3a0;font-weight:700}
+#out{overflow:auto;background:var(--paper);color:var(--ink);padding:16px 18px 24px}#out pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.500px;line-height:1.55}#out .err{color:var(--hot);font-weight:700}#out h3{font-size:25px;margin-bottom:6px}#out ul{list-style:none;padding:0;margin:10px 0}#out li{padding:8px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}#out li b{display:inline-block;min-width:50px}.pass b{color:var(--good)}.fail b{color:var(--hot)}#out code{font-size:.9em}
+#player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}#player input{flex:1;min-width:110px;accent-color:var(--coral);height:44px}#player button{padding:0 13px}
+.var{display:grid;grid-template-columns:minmax(56px,max-content) minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;border-top:1px solid var(--rule)}.var>b{font:15px/36px "JetBrains Mono",monospace;overflow-wrap:anywhere}.val{font:15.500px/36px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.hot>b,.hot>.val{color:var(--hot);font-weight:700}
+.cells{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}.cells.wrap{flex-wrap:wrap}.cell{text-align:center;flex:none}.cell span{display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;background:var(--tint);border-radius:9px;font:15px "JetBrains Mono",monospace}.cell small{display:block;font-size:13px;color:var(--soft);line-height:1.3}.cell em{display:block;font:700 13px/1.3 "Nunito Sans",sans-serif;color:var(--hot)}.cell.at span{background:var(--sun);color:#0c3238}.cell.new span{box-shadow:inset 0 0 0 2.500px var(--coral)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chain span{background:var(--tint);border-radius:9px;padding:4px 10px;font:14px "JetBrains Mono",monospace}.chain span:last-child{background:var(--deep);color:#fff}
+.treev{max-width:420px;width:100%;height:auto}.treev circle{fill:var(--sun)}.treev line{stroke:var(--soft);stroke-width:2}.treev text{text-anchor:middle;font:700 14px "JetBrains Mono",monospace;fill:#0c3238}.treev .me circle{fill:var(--coral)}
+#party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}#party i{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;animation:fall linear forwards}@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media(max-width:640px){html,body{height:auto}body,#desk,#work{display:block}#guide{overflow:visible}#ed{height:350px}#tools{position:sticky;top:0;z-index:9}#tools button{padding:0 11px}#out{min-height:220px}header h1,header nav{width:100%}header select{flex:1;max-width:none}#count{display:none}}
+</style>
+<main id="desk" hidden>
+<section id="guide" aria-label="Instructions">
+  <p id="stage"></p><h2 id="name"></h2>
+  <div id="tabs"><button data-t="learn">Learn</button><button data-t="think">Plan</button><button data-t="prac">Code</button></div>
+  <div id="learn" class="pane"></div><div id="think" class="pane"></div>
+  <div id="prac" class="pane"><p id="task"></p><ol id="steps" aria-label="Steps"></ol><div id="help" class="row"><button id="hint">Hint for this step</button><button id="sol">Show solution</button></div><div id="tip" class="eg" hidden><pre tabindex="0"></pre></div><p id="ticknote" class="small">Steps tick when you follow the suggested way. Another way is just as good if Check answer passes.</p><div id="after" class="pane"></div></div>
+</section>
+<section id="work" aria-label="Your code">
+  <div id="tools"><button id="run" title="Ctrl or Cmd + Enter">Run</button><button id="watch">Watch it run</button><button id="check">Check answer</button><button id="reset">Start again</button></div>
+  <div id="ed"><textarea id="code" spellcheck="false" autocapitalize="off" aria-label="Python code"></textarea></div>
+  <div id="live" role="status"></div><div id="out" tabindex="0" aria-label="Result"></div>
+</section>
+</main>
+<div id="party" aria-hidden="true"></div>
+<script src="vendor/codemirror.js"></script>
+<script src="python.js"></script>
+<script src="course.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
