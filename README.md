@@ -24,7 +24,7 @@ Open `index.html` in a browser. There is nothing to install.
 | `course.js` | All lecture texts, exercises and checks |
 | `hub.js` | The 24 questions of the question hub |
 | `python.js` | A small Python interpreter for practice programs |
-| `app.js` | Editor, calendar, map and the step-by-step viewer |
+| `app.js` | Editor, study log, map and the step-by-step viewer |
 | `vendor/` | CodeMirror and fonts, see `vendor/LICENSES.txt` |
 
 ## Good to know

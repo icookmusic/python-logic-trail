@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Python logic trail</title>
-<meta name="claude:search" content="A Python course that trains logic and problem-solving patterns in 28 short lectures, shown as a trail up a mountain, plus a question hub with 24 real problems in maths, finance and environmental engineering. A study calendar says what to do each day. Each lecture has runnable examples, a quick question, a planning step in your own words and a split-screen editor whose steps tick as you type. A step-by-step viewer draws lists, pointers, stacks and trees while the code runs. Similar to an online coding course, algorithm visualizer or browser Python IDE. Teal, peach and yellow.">
+<meta name="claude:search" content="A Python course that trains logic and problem-solving patterns in 28 short lectures, shown as a trail up a mountain, plus a question hub with 24 real problems in maths, finance and environmental engineering. A study log records each finished lecture on the day it was done. Each lecture has runnable examples, a quick question, a planning step in your own words and a split-screen editor whose steps tick as you type. A step-by-step viewer draws lists, pointers, stacks and trees while the code runs. Similar to an online coding course, algorithm visualizer or browser Python IDE. Teal, peach and yellow.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="vendor/codemirror.css">
@@ -31,7 +31,7 @@ header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;bord
 </style>
 <header>
   <h1><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M1 28 13 7l7 11 4-6 9 16z" fill="#ff8f6b"/><path d="M13 7l-4.5 8 3 2.2 2.4-2 2.6 1.8z" fill="#fff"/><path d="M13 7V1l6 2.4L13 5.500" fill="#ffd23f" stroke="#ffd23f"/></svg>Python logic trail</h1>
-  <span id="count" role="status"></span><div id="views"><button id="planb">Trail map</button><button id="hubb">Question hub</button></div>
+  <span id="count" role="status"></span><span id="savest" role="status"></span><div id="views"><button id="planb">Trail map</button><button id="hubb">Question hub</button></div>
   <nav aria-label="Lectures"><button id="prev" aria-label="Previous lecture">Back</button><select id="pick" aria-label="Choose a lecture"></select><button id="next" aria-label="Next lecture">Next</button></nav>
   <div id="bar"><i></i></div>
 </header>
@@ -48,17 +48,15 @@ header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;bord
 .cloud{fill:light-dark(#fff6ea,#5d6796);animation:drift 26s ease-in-out infinite alternate}.c2{animation-duration:38s}@keyframes drift{to{transform:translateX(46px)}}
 #hiker .in{animation:bob 1.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
 #plan h3{font-size:32px;margin-bottom:16px}
-#set{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:18px}#days{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}#days legend{float:left;padding:10px 8px 0 0}
-#days label{display:grid;place-items:center;min-width:52px;height:44px;border:2px solid var(--rule);border-radius:12px;position:relative;font-weight:700}#days input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}#days label:has(:checked){background:var(--sun);border-color:var(--sun);color:#0c3238}#days label:has(:focus-visible){outline:3px solid var(--coral)}
-#from{min-height:44px;font:16px "Nunito Sans",sans-serif;border:2px solid var(--rule);border-radius:12px;padding:0 10px;margin-left:8px;background:var(--paper);color:var(--ink)}
+#calhead{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}#plan #calhead h3{margin:0}#mnav{display:flex;gap:10px;align-items:center}#mname{min-width:150px;text-align:center}#stats{display:flex;flex-wrap:wrap;gap:4px 26px;margin:12px 0 18px}#stats b{font:600 24px/1.2 Fredoka,sans-serif;margin-right:6px}
 #cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#cal>div{background:var(--tint);border-radius:12px;min-height:88px;padding:7px}#cal>.wd{background:none;min-height:0;font-weight:700;padding-block:0}#cal>.none{background:light-dark(#fff6f1,#0f3439)}
 #cal .d{font-size:13.500px;color:var(--soft)}#cal .is{box-shadow:inset 0 0 0 3px var(--coral)}#cal .is .d{color:var(--hot);font-weight:700}
-#cal button{display:block;width:100%;text-align:left;border:0;border-bottom:4px solid var(--c);padding:6px 7px;margin-top:4px;min-height:44px;font-size:13.500px;line-height:1.25;border-radius:9px;background:var(--paper);overflow-wrap:break-word}#cal button.ok{background:var(--deep);color:#fff}#cal .m{display:none}
+#cal button{display:block;width:100%;text-align:left;border:0;border-bottom:4px solid var(--c);padding:6px 7px;margin-top:4px;min-height:44px;font-size:13.500px;line-height:1.25;border-radius:9px;background:var(--paper);overflow-wrap:break-word}#cal button.ok{background:var(--deep);color:#fff}#cal button.nx{background:none;border:2px dashed var(--coral)}#cal>.out{opacity:.45}#cal .m{display:none}
 #camps{background:var(--deep);color:#fff}#camps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px 32px}#camps li{border-top:6px solid var(--c);padding-top:12px}#camps b{font:600 21px/1.2 Fredoka,sans-serif;display:block}#camps small{font-size:14.500px;color:var(--sun);font-weight:700}
 @media(max-width:900px){#say{left:0;top:0;width:auto;padding:22px 16px 14px}#say{position:relative;z-index:1}}
 @media(max-width:640px){#cal{display:block}#cal>.wd,#cal>.none{display:none}#cal>div{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:0;align-items:center;margin-bottom:6px}#cal button{grid-column:2;font-size:15px}#cal .m{display:inline}#stops text{display:none}}
 </style>
-<section id="plan" hidden aria-label="Map and calendar">
+<section id="plan" hidden aria-label="Trail map and study log">
   <div id="hero">
     <div id="say"><p id="when"></p><h2 id="tname"></h2><p id="tinfo"></p><button id="go1" class="big">Start</button></div>
     <svg viewBox="0 0 1200 500" role="img" aria-label="A mountain trail with one stop for each lecture">
@@ -79,7 +77,8 @@ header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;bord
       <g id="hiker" aria-hidden="true"><g class="in"><path d="M-3-14l-5 13M3-14l5 13" stroke="#0b2d33" stroke-width="4.500" stroke-linecap="round"/><rect x="-14" y="-33" width="10" height="17" rx="4" fill="#ffd23f"/><rect x="-7" y="-35" width="14" height="23" rx="6" fill="#ff6b4a"/><circle cy="-42" r="7.500" fill="#f6c9a4"/><path d="M-10-44h20c-1-9-19-9-20 0z" fill="#0b3f46"/><path d="M6-28l8 8M14-24v24" stroke="#0b2d33" stroke-width="2.500" stroke-linecap="round"/></g></g>
     </svg>
   </div>
-  <div class="wide"><h3>Your calendar</h3><div id="set"><fieldset id="days"><legend>Study days</legend></fieldset><label>Start on<input type="date" id="from"></label></div><div id="cal"></div><p id="ends" style="margin-top:14px"></p></div>
+  <div class="wide"><div id="calhead"><h3>Study log</h3><div id="mnav"><button id="mprev" aria-label="Previous month">Earlier</button><b id="mname" role="status"></b><button id="mnext" aria-label="Next month">Later</button></div></div>
+    <p id="stats"></p><div id="cal"></div><p id="ends" style="margin-top:14px">Every lecture and question you finish is recorded on the day you finish it. Study on any day you like, weekends included.</p></div>
   <div id="camps"><div class="wide"><h3>Seven camps on the way up</h3><ol></ol></div></div>
 </section>
 <style>
@@ -87,7 +86,7 @@ header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;bord
 #fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#fields button{border:0;border-radius:20px;padding:0;overflow:hidden;text-align:left;background:var(--paper);color:var(--ink);display:grid;grid-template-rows:auto 1fr;box-shadow:0 5px 0 #0000001f}#fields svg{display:block;width:100%;height:auto}#fields span{display:block;padding:14px 16px 16px;font-weight:500;line-height:1.4}#fields b{font:600 21px/1.15 Fredoka,sans-serif;display:block;margin-bottom:4px}#fields i{font-style:normal;font-weight:700;font-size:14.5px;display:block;margin-top:8px}#fields [aria-pressed=true]{outline:4px solid var(--sun)}
 #filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-bottom:20px}#filters label{display:grid;gap:4px;font-weight:700;font-size:14.5px}#filters select,#filters input{min-height:44px;font:16px "Nunito Sans",sans-serif;border:2px solid var(--rule);border-radius:12px;padding:0 10px;background:var(--paper);color:var(--ink)}#filters p{margin-left:auto;align-self:center}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}#cards button{border:0;border-radius:18px;text-align:left;padding:16px 18px;background:var(--tint);display:grid;gap:6px;align-content:start;border-top:7px solid var(--c);font-weight:500;line-height:1.4}#cards button:hover{background:light-dark(#ffdccb,#184a51)}#cards b{font:600 20px/1.18 Fredoka,sans-serif}#cards .top{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;gap:8px}#cards .peaks{display:flex;gap:2px;align-items:center}#cards .peaks svg{width:20px;height:15px;fill:light-dark(#0c323833,#ffffff33)}#cards .peaks .on{fill:var(--ink)}#cards .st{font-weight:700;color:var(--good);font-size:14.5px}#cards .pt{font-size:14.5px;color:var(--soft)}
-.rule{background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}#hintlist{display:grid;gap:12px}#hintlist p{margin-bottom:6px}
+.rule{background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}#hintlist{display:grid;gap:12px}#rec .row{align-items:center}#rec input{min-height:44px;font:16px "Nunito Sans",sans-serif;border:2px solid var(--rule);border-radius:12px;padding:0 10px;background:var(--paper);color:var(--ink)}#savest{font-size:14.500px;color:#cfe4e2}#savest.bad{color:#ffd23f;font-weight:700}#hintlist p{margin-bottom:6px}
 @media(max-width:640px){#fields{grid-template-columns:minmax(0,1fr)}#fields button{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto;align-items:stretch}#fields svg{height:100%}#views{width:100%}#views button{flex:1}#filters label{flex:1 1 130px}#filters p{margin:0;width:100%}}
 </style>
 <section id="hub" hidden aria-label="Question hub">
@@ -132,7 +131,7 @@ div.CodeMirror span.CodeMirror-matchingbracket{color:#ffd23f}.badline{background
   <p id="stage"></p><h2 id="name"></h2>
   <div id="tabs"><button data-t="learn">Learn</button><button data-t="think">Plan</button><button data-t="prac">Code</button></div>
   <div id="learn" class="pane"></div><div id="think" class="pane"></div>
-  <div id="prac" class="pane"><p id="task"></p><ol id="steps" aria-label="Steps"></ol><div id="help" class="row"><button id="hint">Hint for this step</button><button id="sol">Show solution</button></div><div id="hintlist"></div><div id="tip" class="eg" hidden><pre tabindex="0"></pre></div><p id="ticknote" class="small">Steps tick when you follow the suggested way. Another way is just as good if Check answer passes.</p><div id="after" class="pane"></div></div>
+  <div id="prac" class="pane"><p id="task"></p><ol id="steps" aria-label="Steps"></ol><div id="help" class="row"><button id="hint">Hint for this step</button><button id="sol">Show solution</button></div><div id="hintlist"></div><div id="tip" class="eg" hidden><pre tabindex="0"></pre></div><p id="ticknote" class="small">Steps tick when you follow the suggested way. Another way is just as good if Check answer passes.</p><div id="rec" class="card"></div><div id="after" class="pane"></div></div>
 </section>
 <section id="work" aria-label="Your code">
   <div id="tools"><button id="run" title="Ctrl or Cmd + Enter">Run</button><button id="watch">Watch it run</button><button id="check">Check answer</button><button id="reset">Start again</button></div>
