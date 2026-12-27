@@ -31,7 +31,7 @@ header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;bord
 </style>
 <header>
   <h1><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M1 28 13 7l7 11 4-6 9 16z" fill="#ff8f6b"/><path d="M13 7l-4.5 8 3 2.2 2.4-2 2.6 1.8z" fill="#fff"/><path d="M13 7V1l6 2.4L13 5.500" fill="#ffd23f" stroke="#ffd23f"/></svg>Python logic trail</h1>
-  <span id="count" role="status"></span><span id="savest" role="status"></span><div id="views"><button id="planb">Trail map</button><button id="hubb">Question hub</button></div>
+  <span id="count" role="status"></span><span id="savest" role="status"></span><div id="views"><button id="planb">Trail map</button><button id="hubb">Question hub</button><button id="symb" lang="zh" aria-label="Symbols 符号词典">符号</button></div>
   <nav aria-label="Lectures"><button id="prev" aria-label="Previous lecture">Back</button><select id="pick" aria-label="Choose a lecture"></select><button id="next" aria-label="Next lecture">Next</button></nav>
   <div id="bar"><i></i></div>
 </header>
@@ -56,6 +56,18 @@ header nav{display:flex;gap:8px}header select{background:#fff;color:#0c3238;bord
 @media(max-width:900px){#say{left:0;top:0;width:auto;padding:22px 16px 14px}#say{position:relative;z-index:1}}
 @media(max-width:640px){#cal{display:block}#cal>.wd,#cal>.none{display:none}#cal>div{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:0;align-items:center;margin-bottom:6px}#cal button{grid-column:2;font-size:15px}#cal .m{display:inline}#stops text{display:none}}
 </style>
+<style>
+.syms{background:var(--paper);border-radius:14px;padding:12px 16px}.syms>p{font-size:15px}.syms ul{list-style:none;margin:0;padding:0}.syms li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule)}.syms>ul:first-child>li:first-child{border:0}.syms>p+ul{margin-top:8px}
+.look{font:700 14.5px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--hot);overflow-wrap:anywhere}.syms li p{font-size:15.5px;line-height:1.6}.syms code{background:var(--tint);font-size:.88em;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.mini{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:6px;margin-top:6px}.mini pre,.card .mini pre,.eg .mini pre{background:var(--tint);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.mini pre+pre,.card .mini pre+pre,.eg .mini pre+pre{background:var(--deep);color:#ffd23f}
+.sy{cursor:pointer;border-radius:4px}.sy:hover{background:#ffd23f40}.sy.on{background:#ffd23f;color:#0c3238!important}
+.eg .k-kw{color:#ff9d82}.eg .k-fn,.eg .k-im,.eg .k-me{color:#8fd8f0}.eg .k-op{color:#ffd23f}
+.eg .meaning{border-radius:0;color:var(--ink)}.card .meaning{padding:0}
+#symbook{width:min(760px,calc(100vw - 24px));height:min(860px,calc(100dvh - 32px));border:0;border-radius:20px;padding:0;background:var(--tint);color:var(--ink)}#symbook[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}#symbook::backdrop{background:#082f35b3}
+#symtop{padding:18px 20px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center}#symtop h2{font-size:28px}#symtop input{grid-column:1/-1;min-height:46px;font:16px "Nunito Sans",sans-serif;border:2px solid var(--rule);border-radius:12px;padding:0 12px;background:var(--paper);color:var(--ink)}#symlist{overflow-y:auto;padding:0 20px 24px;display:grid;gap:14px;align-content:start}
+@media(max-width:640px){.syms li{grid-template-columns:minmax(0,1fr)}#views button{padding:0 8px;font-size:14.5px}}
+</style>
+<dialog id="symbook" aria-labelledby="symh"><div id="symtop"><h2 id="symh">Symbols <span lang="zh">符号词典</span></h2><button id="symx">Close</button><input id="symq" type="search" aria-label="搜索符号" placeholder="// 或 len 或 余数"></div><div id="symlist"></div></dialog>
 <section id="plan" hidden aria-label="Trail map and study log">
   <div id="hero">
     <div id="say"><p id="when"></p><h2 id="tname"></h2><p id="tinfo"></p><button id="go1" class="big">Start</button></div>
@@ -141,9 +153,10 @@ div.CodeMirror span.CodeMirror-matchingbracket{color:#ffd23f}.badline{background
 </main>
 <div id="party" aria-hidden="true"></div>
 <script src="vendor/codemirror.js"></script>
-<script src="python.js?v=20261226"></script>
-<script src="course.js?v=20261226"></script>
-<script src="hub.js?v=20261226"></script>
-<script src="app.js?v=20261226"></script>
+<script src="python.js?v=20261227"></script>
+<script src="symbols.js?v=20261227"></script>
+<script src="course.js?v=20261227"></script>
+<script src="hub.js?v=20261227"></script>
+<script src="app.js?v=20261227"></script>
 </body>
 </html>
